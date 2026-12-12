@@ -1,3 +1,4 @@
+window.__intro=(document.referrer&&document.referrer.indexOf(location.origin)===0)?600:2200;
 /* A page that does not hold a given widget gets a harmless stand-in, so the one shared script runs on every page */
 (function(){var g=document.getElementById.bind(document),stub={};document.getElementById=function(id){var e=g(id);return e||stub[id]||(stub[id]=document.createElement('canvas'))}})();
 (function(){
@@ -366,7 +367,7 @@ if(Element.prototype.animate){var _an=Element.prototype.animate;Element.prototyp
       lx+=(((here?tmx/W-.5:0)*.55)-lx)*.05;ly+=(((here?tmy/H-.5:0)*.35)-ly)*.05;
       var want=(scrollY<innerHeight*.5?.72+.28*wt[0]:1)*(1-Math.min(.5,cover*1.25)*(1-.55*wt[0]))*(wide?1:.62+.18*wt[0]);gain+=(want-gain)*k;
       gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
-      gl.uniform1fv(U.uW,wt);gl.uniform1f(U.uT,T);gl.uniform1f(U.uIntro,Math.min(1,(now-t0)/2200));
+      gl.uniform1fv(U.uW,wt);gl.uniform1f(U.uT,T);gl.uniform1f(U.uIntro,Math.min(1,(now-t0)/(window.__intro||2200)));
       gl.uniform1f(U.uR,gr);gl.uniform1f(U.uPix,pix);gl.uniform1f(U.uScroll,scrollY);
       gl.uniform2f(U.uRes,W,H);gl.uniform2f(U.uCenter,gx,gy);gl.uniform2f(U.uMouse,mx,my);gl.uniform2f(U.uLook,lx,ly);
       gl.uniform3f(U.uClick,click[0],click[1],click[2]);gl.uniform2f(U.uBuf,c.width,c.height);gl.uniform1f(U.uPush,hold);

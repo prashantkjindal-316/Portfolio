@@ -790,11 +790,12 @@ nav a.l[aria-current="page"]{color:var(--ink);background:rgba(255,255,255,.07)}
 .hpic img{width:100%;height:auto;object-fit:contain;display:block;border-radius:14px;transition:transform .7s cubic-bezier(.16,.84,.24,1)}
 .hpic:hover img{transform:scale(1.03)}
 @media (min-width:1180px) and (max-width:1599px){nav a.l{padding:8px 7px}}
+@media (max-width:1599px){nav a.l.x3{display:none}}
 @media (max-width:900px){.hrow{grid-template-columns:minmax(0,1fr)}.hrow.rev .hpicw{order:0}.pnext .cta{justify-content:flex-start}}
 /* moving between pages: the old page eases out, the new one settles in */
 @view-transition{navigation:auto}
 @keyframes vt-out{to{opacity:0;transform:scale(.985)}}
 @keyframes vt-in{from{opacity:0;transform:scale(1.014)}}
-::view-transition-old(root){animation:260ms cubic-bezier(.5,0,.75,0) both vt-out}
-::view-transition-new(root){animation:560ms cubic-bezier(.16,.84,.24,1) both vt-in}
+::view-transition-old(root){animation:130ms cubic-bezier(.5,0,.75,0) both vt-out}
+::view-transition-new(root){animation:240ms cubic-bezier(.16,.84,.24,1) both vt-in}
 @media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}

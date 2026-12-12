@@ -1,4 +1,4 @@
-/* Company Problem Simulator: content and engine.
+/* Fix my sales problem: content and engine.
    Scenario text uses only Prashant's verified results and chapters of The Practical MBA Playbook.
    All effect sizes are teaching estimates, not forecasts. */
 (function (G) {
@@ -510,7 +510,7 @@ function run(s, weeks) { for (var i = 0; i < weeks; i++) step(s); }
 G.SIM = { SC: SC, ORDER: ORDER, init: init, clone: clone, step: step, apply: apply, run: run };
 })(typeof window !== 'undefined' ? window : globalThis);
 
-/* Company Problem Simulator: interface */
+/* Fix my sales problem: interface */
 (function () {
 'use strict';
 var SIM = window.SIM;
@@ -698,7 +698,7 @@ function renderResult() {
   var headline = delta >= 0.15 ? 'A strong turnaround.' : delta >= 0.03 ? 'A solid start.' : delta > -0.03 ? 'About where you began.' : 'The fix made it worse.';
   var line = delta >= 0.03 ? 'In this simulation your decisions earned about ' + sign + Math.round(delta * 100) + '% more revenue over 12 weeks than doing nothing.'
     : delta > -0.03 ? 'Your decisions roughly matched doing nothing. The right fix at the right time matters more than activity.'
-    : 'Your decisions earned about ' + Math.round(delta * 100) + '% less than doing nothing over 12 weeks. That is a lesson worth learning on a simulator and not with a real team.';
+    : 'Your decisions earned about ' + Math.round(delta * 100) + '% less than doing nothing over 12 weeks. That is a lesson worth learning in a game and not with a real team.';
   var who = G.name ? ' for ' + esc(G.name) : '';
   show('<div class="sm-result"><p class="sm-wk">Your 12 week result' + who + '</p><h3 class="sm-h">' + headline + '</h3>' +
     '<p class="sm-big"><b>' + sign + Math.round(delta * 100) + '%</b><span>revenue vs doing nothing (simulated)</span></p>' +
