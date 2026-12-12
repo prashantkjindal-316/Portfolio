@@ -789,6 +789,7 @@ nav a.l[aria-current="page"]{color:var(--ink);background:rgba(255,255,255,.07)}
 .hpic:hover{border-color:rgba(94,234,212,.55);transform:translateY(-4px)}
 .hpic img{width:100%;height:auto;object-fit:contain;display:block;border-radius:14px;transition:transform .7s cubic-bezier(.16,.84,.24,1)}
 .hpic:hover img{transform:scale(1.03)}
+@media (min-width:1180px) and (max-width:1599px){nav a.l{padding:8px 7px}}
 @media (max-width:900px){.hrow{grid-template-columns:minmax(0,1fr)}.hrow.rev .hpicw{order:0}.pnext .cta{justify-content:flex-start}}
 /* moving between pages: the old page eases out, the new one settles in */
 @view-transition{navigation:auto}
