@@ -841,6 +841,30 @@ h2.cofnd{font-weight:300}
   .buy{justify-self:center}
   #book .cta .btn{padding:13px 12px 13px 22px;gap:12px;font-size:13px;letter-spacing:.08em}
 }
+/* map places: marker cue and the card */
+.bgtag i{display:block;font-style:normal;font-weight:600;font-size:11px;letter-spacing:.06em;color:#FFD699;margin-top:3px}
+html.mk-hover{cursor:pointer}
+@media (prefers-reduced-motion:no-preference){.bgtag::after{animation:mkpulse 2.4s ease-out infinite}}
+@keyframes mkpulse{0%{box-shadow:0 0 0 0 rgba(255,214,153,.5)}70%{box-shadow:0 0 0 12px rgba(255,214,153,0)}100%{box-shadow:0 0 0 0 rgba(255,214,153,0)}}
+.mkcard{position:fixed;z-index:70;width:min(360px,calc(100vw - 24px));max-height:calc(100vh - 110px);overflow:auto;padding:20px 22px 20px;border-radius:20px;border:1px solid rgba(255,214,153,.38);background:rgba(8,12,26,.985);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 30px 80px -20px rgba(0,0,0,.8);color:var(--ink)}
+.mkcard[hidden]{display:none}
+.mkcard.in{animation:mkin .22s cubic-bezier(.16,.84,.24,1)}
+@keyframes mkin{from{opacity:0;transform:translateY(8px) scale(.97)}}
+.mkcard .mkk{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#FFD699;margin:0 28px 8px 0}
+.mkcard h3{font:700 21px/1.25 var(--f-head);letter-spacing:-.01em;margin:0 0 10px;color:#fff}
+.mkcard .mkp{font-size:15px;line-height:1.55;color:var(--ink-2);margin:0}
+.mkcard .mka{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.mkcard .mka a{padding:8px 15px;border:1px solid rgba(185,245,234,.45);border-radius:999px;font-size:14px;color:var(--ink);transition:border-color .25s,transform .25s}
+.mkcard .mka a:hover{border-color:var(--cold);transform:translateY(-2px)}
+.mkcard .mkx{all:unset;position:absolute;top:12px;right:14px;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;font-size:22px;line-height:1;color:var(--ink-2);cursor:pointer}
+.mkcard .mkx:hover,.mkcard .mkx:focus-visible{background:rgba(255,255,255,.1);color:#fff}
+.mkcard:focus{outline:none}
+@media (max-width:700px){.mkcard.sheet{left:12px;right:12px;bottom:12px;top:auto;width:auto;max-height:62vh}}
+@media (prefers-reduced-motion:reduce){.mkcard.in{animation:none}}
+.mkv{position:fixed;left:-9999px;top:80px;z-index:80;display:flex;gap:6px;flex-wrap:wrap}
+.mkv:focus-within{left:12px;padding:8px;border-radius:16px;background:rgba(8,12,26,.95);border:1px solid var(--line)}
+.mkv button{padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 14px var(--f-body);cursor:pointer}
+@media print{.mkcard,.mkv{display:none}}
 @media (max-width:339px){
   .hero .cta,#contact .cta,#book .cta{grid-template-columns:max-content}
   .hero .cta>*,#contact .cta>*,#book .cta>*{grid-column:1!important}

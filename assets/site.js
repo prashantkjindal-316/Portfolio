@@ -201,8 +201,8 @@ if(Element.prototype.animate){var _an=Element.prototype.animate;Element.prototyp
     /* names beside the markets. They show only while their country faces front and no page text is there */
     var PLACES=[[18.2,82.5,'India','Sales, partnerships, strategy'],[20.6,57.6,'UAE and Oman','Sales, manager bootcamp'],[40.4,-3.7,'Madrid, Spain','IE International MBA'],[31.5,-92,'USA','With Disney teams']],
         holder=document.createElement('div'),tags=PLACES.map(function(m){var d=document.createElement('div'),h=document.createElement('b'),s=document.createElement('span');
-          d.className='bgtag';h.textContent=m[2];s.textContent=m[3];d.appendChild(h);d.appendChild(s);holder.appendChild(d);return{el:d,la:m[0]*Math.PI/180,lo:m[1]*Math.PI/180,w:0,h:0,on:false}});
-    holder.id='bgtags';holder.setAttribute('aria-hidden','true');
+          d.className='bgtag';h.textContent=m[2];s.textContent=m[3];d.appendChild(h);d.appendChild(s);var q=document.createElement('i');q.textContent='Explore +';d.appendChild(q);holder.appendChild(d);return{el:d,la:m[0]*Math.PI/180,lo:m[1]*Math.PI/180,w:0,h:0,on:false}});
+    holder.id='bgtags';holder.setAttribute('aria-hidden','true');window.__mk=tags;
     /* where the globe sits: beside the headline on wide screens, in its own space on narrow ones */
     var spot=document.querySelector('.mapspace'),sTop=0,sH=0;
     function room(){if(!spot)return;var r=spot.getBoundingClientRect();sTop=r.top+scrollY;sH=r.height}
@@ -223,7 +223,7 @@ if(Element.prototype.animate){var _an=Element.prototype.animate;Element.prototyp
             for(var i=0;i<4&&!on;i++){var bx=x+spots[i][0],by=y+spots[i][1];
               if(bx<8||bx+m.w>W-8||by<86||by+m.h>H-8||y<86||covered(bx,by,m.w,m.h))continue;
               if(placed.some(function(o){return bx<o[0]+o[2]+6&&bx+m.w>o[0]-6&&by<o[1]+o[3]+4&&by+m.h>o[1]-4}))continue;
-              on=true;placed.push([bx,by,m.w,m.h]);m.el.style.transform='translate('+bx.toFixed(1)+'px,'+by.toFixed(1)+'px)';
+              on=true;placed.push([bx,by,m.w,m.h]);m.el.style.transform='translate('+bx.toFixed(1)+'px,'+by.toFixed(1)+'px)';m.bx=bx;m.by=by;m.x=x;m.y=y;
               m.el.dataset.at=(spots[i][1]<0?'t':'b')+(spots[i][0]<0?'l':'r')}}}
         if(on!==m.on){m.on=on;m.el.classList.toggle('on',on)}});
     }
@@ -784,3 +784,52 @@ addEventListener('load',function(){setTimeout(function(){[].forEach.call(documen
     var foot=document.querySelector('footer'),tail=items.filter(function(e){return e.closest('#contact')});
     if(foot)new IntersectionObserver(function(es){if(es[0].isIntersecting)show(tail.filter(function(e){var r=e.getBoundingClientRect();return !e.classList.contains('fx-on')&&r.bottom>0&&r.top<innerHeight}))}).observe(foot);
   })();
+/* tap a marker on the globe: a small card says what I did in that place */
+(function(){
+  var DATA=[
+    {k:'India',h:'From 150 calls a day to 10 cities',p:'India is where it started: 150+ outbound calls a day, then B2B. At BYJU’S I led a team of 20, then two states and 10 cities with 8 managers and about 120 associates. At upGrad I closed bank partnerships with ICICI Bank and HDFC Bank. At Boston Institute of Analytics I designed a six city market entry plan.',a:[['Read the cases','/work']]},
+    {k:'UAE and Oman',h:'The manager bootcamp in Dubai and Oman',p:'I sold into the UAE as part of 150+ outbound calls a day across India and the UAE. I also coordinated a manager bootcamp that included Dubai and Oman.',a:[['See the BYJU’S role','/work']]},
+    {k:'Madrid, Spain',h:'IE International MBA and BingeMind',p:'I am doing an International MBA at IE Business School, graduating December 2026, with a GPA of 3.66, a GMAT of 680 and an IE Merit Scholarship. Alongside it I cofounded BingeMind, an AI automation agency, and I am a Case Interview Mentor at IE.',a:[['IE team projects','/ie-projects'],['BingeMind','/#bingemind']]},
+    {k:'USA',h:'Disney BYJU’S Early Learn',p:'Nursery to class 3 was new ground. I launched Disney BYJU’S Early Learn in five tier two and three cities with a team of 20, then took feedback from 400+ households to Disney’s US marketing, product and content teams. I proposed Hindi as a second language, an Indian accent and a syllabus aligned to Indian schools. Disney accepted the accent and the syllabus and declined Hindi. The partner led channel brought in USD 135K in four months.',a:[['Read the full case','/work']]}
+  ];
+  var KICK=['Sales, partnerships, strategy','Sales, manager bootcamp','IE International MBA','With Disney teams'];
+  var card=document.createElement('div'),openI=-1,openY=0,opener=null;
+  card.className='mkcard';card.hidden=true;card.tabIndex=-1;card.setAttribute('role','dialog');card.setAttribute('aria-labelledby','mkh');
+  card.innerHTML='<button type="button" class="mkx" aria-label="Close">×</button><p class="mkk"></p><h3 id="mkh"></h3><p class="mkp"></p><div class="mka"></div>';
+  document.body.appendChild(card);
+  var kk=card.querySelector('.mkk'),hh=card.querySelector('h3'),pp=card.querySelector('.mkp'),aa=card.querySelector('.mka');
+  function place(t){var W=innerWidth,H=innerHeight,w=card.offsetWidth,h=card.offsetHeight,x,y;
+    if(W<=700){card.classList.add('sheet');card.style.left=card.style.top='';return}
+    card.classList.remove('sheet');
+    if(t){x=t.x+20;if(x+w>W-12)x=t.x-20-w;y=t.y-h/2}else{x=W-w-24;y=H-h-24}
+    x=Math.max(12,Math.min(x,W-w-12));y=Math.max(86,Math.min(y,H-h-12));card.style.left=x+'px';card.style.top=y+'px'}
+  function open(i,t,btn){var d=DATA[i];if(!d)return;openI=i;opener=btn||null;openY=scrollY;
+    kk.textContent=d.k+' · '+KICK[i];hh.textContent=d.h;pp.textContent=d.p;aa.textContent='';
+    d.a.forEach(function(l){var a=document.createElement('a');a.href=l[1];a.textContent=l[0];aa.appendChild(a)});
+    card.hidden=false;place(t);card.classList.remove('in');void card.offsetWidth;card.classList.add('in');
+    if(btn)card.focus({preventScroll:true})}
+  function close(){if(card.hidden)return;card.hidden=true;openI=-1;if(opener){opener.focus({preventScroll:true});opener=null}}
+  function hit(x,y){var T=window.__mk;if(!T)return -1;
+    for(var i=0;i<T.length;i++){var m=T[i];if(!m.on)continue;
+      if((x>m.bx-10&&x<m.bx+m.w+10&&y>m.by-10&&y<m.by+m.h+10)||Math.sqrt((x-m.x)*(x-m.x)+(y-m.y)*(y-m.y))<24)return i}
+    return -1}
+  var SKIP='a,button,summary,input,textarea,select,label,[role=tab],.cc,.row,.picks,.mkcard,#pm,#lb,nav';
+  var sx=0,sy=0,st=0;
+  document.addEventListener('pointerdown',function(e){sx=e.clientX;sy=e.clientY;st=Date.now()},{passive:true});
+  document.addEventListener('pointerup',function(e){
+    if(card.contains(e.target))return;
+    var moved=Math.abs(e.clientX-sx)>8||Math.abs(e.clientY-sy)>8||Date.now()-st>700;
+    if(moved||e.target.closest(SKIP)){return}
+    var i=hit(e.clientX,e.clientY);
+    if(i>=0){open(i,window.__mk[i],null)}else{close()}
+  },{passive:true});
+  var raf=0,lx=0,ly=0,on=false;
+  document.addEventListener('pointermove',function(e){if(e.pointerType==='touch')return;lx=e.clientX;ly=e.clientY;if(raf)return;
+    raf=requestAnimationFrame(function(){raf=0;var h=hit(lx,ly)>=0;if(h!==on){on=h;document.documentElement.classList.toggle('mk-hover',h)}})},{passive:true});
+  card.querySelector('.mkx').addEventListener('click',close);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+  addEventListener('scroll',function(){if(!card.hidden&&Math.abs(scrollY-openY)>260)close()},{passive:true});
+  addEventListener('resize',function(){if(!card.hidden)place(openI>=0&&window.__mk?window.__mk[openI]:null)});
+  /* keyboard and screen reader route to the same cards */
+  [].slice.call(document.querySelectorAll('.mkv button')).forEach(function(b,i){b.addEventListener('click',function(){open(i,null,b)})});
+})();
