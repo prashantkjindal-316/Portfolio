@@ -825,6 +825,22 @@ h2.cofnd{font-weight:300}
   .hero .cta .btn,#contact .cta .btn,#book .cta .btn{padding:10px 7px 10px 13px;gap:6px;font-size:11px;letter-spacing:.03em}
   .hero .cta .btn::after,#contact .cta .btn::after,#book .cta .btn::after{width:22px;height:22px}
 }
+/* book: one Buy button opens the places to buy */
+#book .cta{align-items:flex-start}
+.buy{position:relative}
+.buy summary{list-style:none;cursor:pointer}
+.buy summary::-webkit-details-marker{display:none}
+.buy summary::after{transition:transform .3s}
+.buy[open] summary::after{transform:rotate(90deg)}
+.buy-opts{display:grid;gap:8px;margin-top:10px;min-width:100%}
+.buy-opts a{padding:11px 18px;border:1px solid rgba(185,245,234,.4);border-radius:999px;background:rgba(14,18,40,.7);color:var(--ink);font-size:15px;text-align:center;transition:border-color .25s,transform .25s}
+.buy-opts a:hover{border-color:var(--cold);transform:translateY(-2px)}
+@media (max-width:700px){
+  #book .cta{grid-template-columns:max-content;justify-items:center}
+  #book .cta>*{grid-column:1!important}
+  .buy{justify-self:center}
+  #book .cta .btn{padding:13px 12px 13px 22px;gap:12px;font-size:13px;letter-spacing:.08em}
+}
 @media (max-width:339px){
   .hero .cta,#contact .cta,#book .cta{grid-template-columns:max-content}
   .hero .cta>*,#contact .cta>*,#book .cta>*{grid-column:1!important}
