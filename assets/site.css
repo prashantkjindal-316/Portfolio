@@ -799,3 +799,33 @@ nav a.l[aria-current="page"]{color:var(--ink);background:rgba(255,255,255,.07)}
 ::view-transition-old(root){animation:130ms cubic-bezier(.5,0,.75,0) both vt-out}
 ::view-transition-new(root){animation:240ms cubic-bezier(.16,.84,.24,1) both vt-in}
 @media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+
+/* ---------- feedback pass, 14 Dec 2026: legibility, centred actions ---------- */
+/* How I solve problems: centred step cards, larger text */
+.stabs button{text-align:center;padding:18px 16px}
+.stabs button b{font-size:28px}
+.stabs button span{font-size:17px;line-height:1.3;margin-top:4px}
+.stabs button[aria-selected=true] span{color:var(--ink)}
+/* Co-founded BingeMind: a little more weight than the thin default, the name keeps its bold */
+h2.cofnd{font-weight:300}
+/* Tools I work with: the title sits on its own line, larger and bolder than the tool names */
+.tools{row-gap:10px}
+.tools em{flex:0 0 100%;margin:0 0 8px;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:.01em}
+/* Selected work: the company and role line reads as a heading, in white */
+.row .k{font-size:clamp(16px,1.5vw,18px);font-weight:600;color:#fff;line-height:1.4}
+/* phones: action buttons are centred, pairs sit side by side */
+@media (max-width:700px){
+  .hero .cta,#contact .cta,#book .cta{display:grid;grid-template-columns:repeat(2,max-content);justify-content:center;justify-items:center;gap:12px 10px}
+  .hero .cta>:first-child,#contact .cta>:first-child,#book .cta>:last-child{grid-column:1/-1}
+  /* compact buttons so a pair fits on one row of a phone */
+  .hero .cta .btn,#contact .cta .btn,#book .cta .btn{padding:11px 8px 11px 16px;gap:8px;font-size:12px;letter-spacing:.04em}
+  .hero .cta .btn::after,#contact .cta .btn::after,#book .cta .btn::after{width:26px;height:26px}
+}
+@media (max-width:374px){
+  .hero .cta .btn,#contact .cta .btn,#book .cta .btn{padding:10px 7px 10px 13px;gap:6px;font-size:11px;letter-spacing:.03em}
+  .hero .cta .btn::after,#contact .cta .btn::after,#book .cta .btn::after{width:22px;height:22px}
+}
+@media (max-width:339px){
+  .hero .cta,#contact .cta,#book .cta{grid-template-columns:max-content}
+  .hero .cta>*,#contact .cta>*,#book .cta>*{grid-column:1!important}
+}
