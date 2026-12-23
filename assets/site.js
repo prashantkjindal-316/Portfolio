@@ -809,7 +809,7 @@ addEventListener('load',function(){setTimeout(function(){[].forEach.call(documen
     card.hidden=false;place(t);card.classList.remove('in');void card.offsetWidth;card.classList.add('in');
     if(btn)card.focus({preventScroll:true})}
   function close(){if(card.hidden)return;card.hidden=true;openI=-1;if(opener){opener.focus({preventScroll:true});opener=null}}
-  function hit(x,y){var T=window.__mk;if(!T)return -1;
+  function hit(x,y){var T=window.__mk;if(!T||document.querySelector('.pb'))return -1;
     for(var i=0;i<T.length;i++){var m=T[i];if(!m.on)continue;
       if((x>m.bx-10&&x<m.bx+m.w+10&&y>m.by-10&&y<m.by+m.h+10)||Math.sqrt((x-m.x)*(x-m.x)+(y-m.y)*(y-m.y))<24)return i}
     return -1}

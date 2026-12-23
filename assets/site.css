@@ -865,6 +865,35 @@ html.mk-hover{cursor:pointer}
 .mkv:focus-within{left:12px;padding:8px;border-radius:16px;background:rgba(8,12,26,.95);border:1px solid var(--line)}
 .mkv button{padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 14px var(--f-body);cursor:pointer}
 @media print{.mkcard,.mkv{display:none}}
+/* ---------- /playbook: the book page ---------- */
+.bk-more{color:var(--cold);text-decoration:underline;text-underline-offset:3px}
+/* the globe stays as a quiet background here: no place labels over the book text */
+html:has(.pb) #bgtags{display:none}
+html:has(.pb) #bgfx{opacity:.55!important}
+.pb section{padding:clamp(44px,6vw,80px) 0}
+.pb .pb-top{padding-top:0;padding-bottom:clamp(20px,3vw,36px)}
+.pb-hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.pb h1{font:200 clamp(28px,3.9vw,52px)/1.16 var(--f-fv);letter-spacing:.12em;text-transform:uppercase;text-wrap:balance;color:transparent;background:linear-gradient(100deg,#f4f7ff 0%,#dfe8ff 40%,#b9f5ea 75%,#5eead4 100%);-webkit-background-clip:text;background-clip:text}
+.pb-sub{font-size:clamp(18px,1.6vw,21px);line-height:1.5;margin-top:20px;max-width:42ch}
+.pb-nums{margin-top:18px;color:var(--warm);font-weight:600;max-width:46ch}
+.pb .pb-shop{padding-top:0}
+.pb-buy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pb-buy .btn{justify-content:space-between;letter-spacing:.06em;font-size:14px;line-height:1.35}
+.pb-small{margin-top:16px;font-size:15px;color:var(--ink-2)}
+.pb-free{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px clamp(28px,5vw,64px);align-items:center;padding:clamp(26px,4vw,48px);border:1px solid rgba(94,234,212,.35);border-radius:22px;background:var(--bg-2)}
+.pb-free p,.pb-two p{color:var(--ink-2);max-width:62ch}
+.pb-free p{margin-top:16px}
+.pb-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:18px clamp(28px,5vw,64px);align-items:start}
+.pb-two+.pb-two{margin-top:clamp(40px,5vw,64px);padding-top:clamp(40px,5vw,64px);border-top:1px solid var(--line)}
+.pb-faq{margin:0}
+.pb-faq dt{font:600 19px/1.4 var(--f-body);color:var(--ink)}
+.pb-faq dd{margin:8px 0 28px;color:var(--ink-2);max-width:62ch}
+.pb-faq dd:last-child{margin-bottom:0}
+.pb-faq a{color:var(--cold);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+@media (max-width:900px){
+  .pb-hero,.pb-buy,.pb-free,.pb-two{grid-template-columns:minmax(0,1fr)}
+  .pb-free .btn{justify-self:start}
+}
 @media (max-width:339px){
   .hero .cta,#contact .cta,#book .cta{grid-template-columns:max-content}
   .hero .cta>*,#contact .cta>*,#book .cta>*{grid-column:1!important}
