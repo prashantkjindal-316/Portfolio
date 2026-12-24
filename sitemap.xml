@@ -6,54 +6,63 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://www.prashantkjindal.com/projects/patagonia-loopid-digital-product-passport/</loc>
-    <lastmod>2026-11-09</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.prashantkjindal.com/projects/oatly-supply-chain-roadmap/</loc>
-    <lastmod>2026-11-09</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.prashantkjindal.com/projects/estrella-galicia-national-campaign-strategy/</loc>
-    <lastmod>2026-11-09</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.prashantkjindal.com/projects/sport-obermeyer-demand-uncertainty-sourcing/</loc>
-    <lastmod>2026-11-09</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.prashantkjindal.com/projects/champions-league-goals-regression-model/</loc>
-    <lastmod>2026-11-09</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://www.prashantkjindal.com/work</loc>
     <lastmod>2026-12-24</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.prashantkjindal.com/ie-projects</loc>
-    <lastmod>2026-12-12</lastmod>
+    <loc>https://www.prashantkjindal.com/upgrad-case</loc>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.prashantkjindal.com/ie-projects</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.prashantkjindal.com/built</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.prashantkjindal.com/certifications</loc>
-    <lastmod>2026-12-12</lastmod>
-    <priority>0.9</priority>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.prashantkjindal.com/fix-my-sales</loc>
-    <lastmod>2026-12-12</lastmod>
-    <changefreq>monthly</changefreq>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.prashantkjindal.com/playbook</loc>
     <lastmod>2026-12-24</lastmod>
     <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.prashantkjindal.com/projects/champions-league-goals-regression-model/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.prashantkjindal.com/projects/estrella-galicia-national-campaign-strategy/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.prashantkjindal.com/projects/oatly-supply-chain-roadmap/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.prashantkjindal.com/projects/patagonia-loopid-digital-product-passport/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.prashantkjindal.com/projects/sport-obermeyer-demand-uncertainty-sourcing/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.8</priority>
   </url>
 </urlset>

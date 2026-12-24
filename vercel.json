@@ -36,6 +36,40 @@
           "value": "public, max-age=0, must-revalidate"
         }
       ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        },
+        {
+          "key": "Content-Security-Policy-Report-Only",
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'"
+        }
+      ]
+    },
+    {
+      "source": "/pdf-hmm/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
     }
   ],
   "redirects": [
@@ -43,6 +77,26 @@
       "source": "/simulator",
       "destination": "/fix-my-sales",
       "permanent": false
+    },
+    {
+      "source": "/cv",
+      "destination": "/files/Prashant-Kumar-Jindal-Resume.pdf",
+      "permanent": false
+    },
+    {
+      "source": "/resume",
+      "destination": "/files/Prashant-Kumar-Jindal-Resume.pdf",
+      "permanent": false
+    },
+    {
+      "source": "/projects",
+      "destination": "/ie-projects",
+      "permanent": false
+    },
+    {
+      "source": "/files/Practical-MBA-Playbook-Sample-Chapter.pdf",
+      "destination": "/playbook/chapter-28.pdf",
+      "permanent": true
     }
   ]
 }

@@ -13,9 +13,9 @@ var SHARED_ROUND = {
   o: [
     { t: 'A 30 minute weekly funnel review: one number per stage, one fix for the week.', best: 1, e: { c: 0.05, q: 0.03 },
       n: 'Small, steady fixes compound. The team always knows which step to work on next.', act: 'Hold a 30 minute weekly funnel review: one number per stage, one fix per week.' },
-    { t: 'A polished monthly dashboard for the board.', e: { c: 0.01 },
+    { t: 'A polished monthly dashboard for the board, covering every stage of the funnel.', e: { c: 0.01 },
       n: 'It looks good, but a month is a long time between a leak and the fix.', act: 'Review the funnel weekly, not only monthly.' },
-    { t: 'Review it when things look off.', e: {},
+    { t: 'A deep review whenever the numbers look off, with the whole team in the room.', e: {},
       n: 'By the time it looks off, you have already lost several weeks.', act: 'Review the funnel on a fixed day each week.' }
   ]
 };
@@ -32,8 +32,8 @@ var SC = {
     ],
     cause: [
       { t: 'The way we qualify leads and run calls is broken.', ok: 1, n: 'Right. Good people with a weak process miss target, and swapping the people does not fix the process.' },
-      { t: 'The reps are not good enough.', n: 'Tempting, but the clues say hardworking people are following a weak process. Replacing them costs hiring, training and lost revenue.' },
-      { t: 'We simply need more leads.', n: 'More leads into a leaky funnel makes each customer more expensive. Look at the weakest step first.' }
+      { t: 'The reps are not strong enough to hit this target.', n: 'Tempting, but the clues say hardworking people are following a weak process. Replacing them costs hiring, training and lost revenue.' },
+      { t: 'We simply need more leads coming in at the top.', n: 'More leads into a leaky funnel makes each customer more expensive. Look at the weakest step first.' }
     ],
     rounds: [
       { h: 'A hard call from the top',
@@ -44,9 +44,9 @@ var SC = {
         o: [
           { t: 'Ask for two sales cycles to fix the process first, then judge the team.', best: 1, e: { mor: 6, tm: 6, c: 0.04 },
             n: 'The team gets room to improve, and you get time to find the real cause and prove it.', act: 'Agree a fixed window of two sales cycles before judging the team.' },
-          { t: 'Replace half the team now.', e: { swap: 0.5, mor: -12, tm: -6 },
+          { t: 'Replace the half that missed target longest, and hire experience.', e: { swap: 0.5, mor: -12, tm: -6 },
             n: 'Revenue dips while new people ramp up, and the people who stay watch their colleagues go. The process that missed target is still there.' },
-          { t: 'Buy more leads.', e: { L: 0.3, q: -0.22 },
+          { t: 'Keep the team, and buy more leads so every rep has enough chances.', e: { L: 0.3, q: -0.22 },
             n: 'More top of funnel, but a leaky funnel stays leaky. Each customer now costs more to win.' }
         ] },
       { h: 'Find where it breaks',
@@ -57,9 +57,9 @@ var SC = {
         o: [
           { t: 'Map the funnel stage by stage and find the two weakest steps.', best: 1, e: { q: 0.08, d: 0.05 }, lag: 2,
             n: 'You now know where leads are lost, and the team can aim at two steps, not at everything.', act: 'Map the funnel stage by stage and fix the two weakest steps first.' },
-          { t: 'Read the monthly revenue report.', e: {},
+          { t: 'Study the monthly revenue report by rep and region.', e: {},
             n: 'Revenue tells you that you missed, not where. Nothing changes this fortnight.' },
-          { t: 'Ask each rep what is wrong.', e: { mor: 3, q: 0.02 },
+          { t: 'Sit down with each rep and ask what is going wrong.', e: { mor: 3, q: 0.02 },
             n: 'Good for morale and full of useful colour, but opinions are not a diagnosis.' }
         ] },
       { h: 'Fix the call',
@@ -70,9 +70,9 @@ var SC = {
         o: [
           { t: 'Rebuild the call: discovery questions first, pitch built around the customer\'s problem.', best: 1, e: { q: 0.1, c: 0.22, mor: 3 }, lag: 4,
             n: 'Customers feel heard. Qualification and the close both improve, though it takes a few weeks to show.', act: 'Rebuild the call: ask discovery questions first and build the pitch around the customer\'s real problem.' },
-          { t: 'Rewrite the pitch deck and the script.', e: { c: 0.06 },
+          { t: 'Rewrite the pitch deck and the script, so every rep explains the product clearly and well.', e: { c: 0.06 },
             n: 'A small gain. The customer is still not being heard, so the deck can only do so much.' },
-          { t: 'Double the calls per rep.', e: { d: 0.05, mor: -8, tm: -4 },
+          { t: 'Double the daily calls per rep, so each one meets more ready buyers.', e: { d: 0.05, mor: -8, tm: -4 },
             n: 'More conversations of the same quality. Reps tire and the close rate does not move.' }
         ] },
       { h: 'Follow up properly',
@@ -83,9 +83,9 @@ var SC = {
         o: [
           { t: 'Run follow ups from the CRM and split leads into segments, each with its own play.', best: 1, e: { d: 0.12, c: 0.1, q: 0.04 },
             n: 'Fewer leads are forgotten, and each segment hears what matters to it.', act: 'Run follow ups from the CRM and give each lead segment its own play.' },
-          { t: 'Hire two junior reps to chase leads.', e: { hire: 2, d: 0.04 },
+          { t: 'Hire two junior reps whose only job is to chase leads after a demo.', e: { hire: 2, d: 0.04 },
             n: 'More hands, but the same broken follow up. They need weeks to ramp, too.' },
-          { t: 'Offer a discount to close faster.', e: { c: 0.12, V: -0.12 }, lag: 1,
+          { t: 'Offer a discount that expires in a week, to give customers a reason to sign.', e: { c: 0.12, V: -0.12 }, lag: 1,
             n: 'Deals close, at a lower price. The habit of discounting is hard to undo.' }
         ] },
       { h: 'Make it stick',
@@ -96,9 +96,9 @@ var SC = {
         o: [
           { t: 'Train everyone in batches, then coach weekly with call and funnel data.', best: 1, e: { c: 0.12, d: 0.06, att: -0.1, mor: 5 }, lag: 4,
             n: 'The change becomes how the team works, not a pilot. Reps see their own numbers improve.', act: 'Train in batches, then coach weekly with call and funnel data.' },
-          { t: 'Hold one workshop day, then back to work.', e: { c: 0.03 },
+          { t: 'Hold a full workshop day for the whole team, led by the best rep from the pilot group.', e: { c: 0.03 },
             n: 'The energy fades within weeks. Old habits return without follow through.' },
-          { t: 'Email the new playbook to the team.', e: {},
+          { t: 'Write the new playbook up properly and email it to everyone.', e: {},
             n: 'Most people skim it. Nothing changes without practice and coaching.' }
         ] }
     ]
@@ -115,8 +115,8 @@ var SC = {
     ],
     cause: [
       { t: 'Managers push for the number and do not develop their people.', ok: 1, n: 'Right. People leave managers more than companies, and they leave when they cannot grow.' },
-      { t: 'Pay is too low.', n: 'Pay matches the market, and the exit notes do not mention it. Money rarely fixes a management problem.' },
-      { t: 'The market is simply competitive.', n: 'That is true everywhere. The exit notes point to something inside the team that you can change.' }
+      { t: 'Pay is too low, so competitors find it easy to take our people.', n: 'Pay matches the market, and the exit notes do not mention it. Money rarely fixes a management problem.' },
+      { t: 'The market is competitive, and good sales people always move on.', n: 'That is true everywhere. The exit notes point to something inside the team that you can change.' }
     ],
     rounds: [
       { h: 'The second resignation',
@@ -127,10 +127,10 @@ var SC = {
         o: [
           { t: 'Hold a stay conversation with every top performer: what keeps you, what is missing?', best: 1, e: { mor: 4, att: -0.1 },
             n: 'People feel heard, and you learn what to fix before the next resignation, not after.', act: 'Hold a stay conversation with every top performer: what keeps you, what is missing?' },
-          { t: 'Offer the rep a counter raise.', e: { mor: 2, att: -0.04 },
+          { t: 'Make the rep a strong counter offer today, before a competitor confirms the start date.', e: { mor: 2, att: -0.04 },
             n: 'It buys a few months. The reason they wanted to leave is still there, and others notice who gets paid to stay.' },
-          { t: 'Raise the weekly target to cover the gap.', e: { mor: -10, tm: -6, att: 0.15 },
-            n: 'The remaining reps carry more under more pressure. Another resignation is likely.' }
+          { t: 'Share the rep\'s target across the team for now, so the quarter stays within reach.', e: { mor: -10, tm: -6, att: 0.15 },
+            n: 'The remaining reps now carry more, under more pressure. Another resignation is likely.' }
         ] },
       { h: 'What good management looks like',
         s: 'The leavers wanted guidance. You can change how your managers manage.',
@@ -140,9 +140,9 @@ var SC = {
         o: [
           { t: 'Weekly one on ones with a learning goal for every rep, plus a weekly team meeting.', best: 1, e: { att: -0.25, mor: 8, tm: 12, c: 0.05 }, lag: 4,
             n: 'Reps feel guided, not just measured. Resignations slow and the numbers start to recover.', act: 'Hold weekly one on ones with a learning goal for each rep, and a weekly team meeting.' },
-          { t: 'Send managers on a motivational offsite.', e: { mor: 6, tm: 2 },
+          { t: 'Take the managers on a two day offsite to reset motivation and agree shared values.', e: { mor: 6, tm: 2 },
             n: 'A good week, then back to the old habits. Nothing in the daily routine has changed.' },
-          { t: 'Publish a leaderboard.', e: { c: 0.04, mor: -6, tm: -4, att: 0.05 },
+          { t: 'Publish a live leaderboard, so good work is seen and every rep knows where they stand.', e: { c: 0.04, mor: -6, tm: -4, att: 0.05 },
             n: 'Winners enjoy it. Everyone else feels watched.' }
         ] },
       { h: 'What the pay plan rewards',
@@ -153,9 +153,9 @@ var SC = {
         o: [
           { t: 'Pay commission on margin and add a team bonus.', best: 1, e: { V: 0.06, mor: 3, att: -0.08, c: 0.02 },
             n: 'Reps stop giving away margin, and helping a colleague now pays too.', act: 'Pay commission on margin, not revenue alone, and add a team bonus.' },
-          { t: 'Raise the commission rate.', e: { c: 0.04, mor: 3, att: -0.03, V: -0.04 },
+          { t: 'Raise the commission rate, to reward the bigger deals.', e: { c: 0.04, mor: 3, att: -0.03, V: -0.04 },
             n: 'It costs more and rewards the same behaviour. Discounting continues.' },
-          { t: 'Move to a flat salary.', e: { c: -0.1, mor: 2 },
+          { t: 'Move to a higher flat salary with no commission.', e: { c: -0.1, mor: 2 },
             n: 'Stability, but the drive to win deals fades.' }
         ] },
       { h: 'Make the hole smaller',
@@ -166,9 +166,9 @@ var SC = {
         o: [
           { t: 'A structured ramp programme with a buddy and weekly milestones across the first seven weeks.', best: 1, e: { ramp: -0.35, mor: 2 },
             n: 'New reps reach normal output weeks sooner and feel looked after from day one.', act: 'Give new reps a structured ramp programme with a buddy and weekly milestones.' },
-          { t: 'Put them on live calls on day one.', e: { ramp: 0.1, att: 0.08 },
+          { t: 'Put them on live calls from day one with a senior rep nearby, so they learn by doing.', e: { ramp: 0.1, att: 0.08 },
             n: 'Fast, but rough. Several new hires feel lost and leave early.' },
-          { t: 'A big classroom week, then nothing.', e: { ramp: -0.1 },
+          { t: 'An intensive classroom week on product, pitch and tools, then their own leads.', e: { ramp: -0.1 },
             n: 'A good start that fades, with no follow through.' }
         ] },
       { h: 'Give them somewhere to go',
@@ -179,10 +179,10 @@ var SC = {
         o: [
           { t: 'A visible path for each top performer: a skills ladder, a mentor and a stretch project.', best: 1, e: { att: -0.2, mor: 6, tm: 6, c: 0.05 }, lag: 4,
             n: 'People see a future here. The best ones stay and pull the others up.', act: 'Give each top performer a visible path: a skills ladder, a mentor and a stretch project.' },
-          { t: 'Promise a promotion in a year.', e: { mor: 2, att: -0.02 },
+          { t: 'Promise each of them a promotion within a year if they keep hitting their current numbers.', e: { mor: 2, att: -0.02 },
             n: 'A promise without a path. Some stay, many keep looking.' },
-          { t: 'Leave it. They know where the work is.', e: { att: 0.1 },
-            n: 'Silence reads as no future. Your next resignation is already being planned.' }
+          { t: 'Tell them honestly that openings are rare, and that results get noticed when one comes.', e: { att: 0.1 },
+            n: 'Honest, but it reads as no future. Your next resignation is already being planned.' }
         ] }
     ]
   },
@@ -198,8 +198,8 @@ var SC = {
     ],
     cause: [
       { t: 'There is no structured way to learn the job.', ok: 1, n: 'Right. A repeatable programme with milestones shortens ramp time for every hire after.' },
-      { t: 'We are hiring the wrong people.', n: 'Hiring may matter, but the clues show a training gap. Better hires would still wait weeks to become productive.' },
-      { t: 'The product is too hard to sell.', n: 'Nothing in the clues says so. Reps pick up the product, but they are never taught how to sell it step by step.' }
+      { t: 'We are hiring people who are wrong for this job.', n: 'Hiring may matter, but the clues show a training gap. Better hires would still wait weeks to become productive.' },
+      { t: 'The product is too hard for a new rep to sell.', n: 'Nothing in the clues says so. Reps pick up the product, but they are never taught how to sell it step by step.' }
     ],
     rounds: [
       { h: 'The shadow rule',
@@ -210,9 +210,9 @@ var SC = {
         o: [
           { t: 'Define what a new rep must be able to do at week 2, week 4 and week 7.', best: 1, e: { ramp: -0.12 },
             n: 'Everyone now knows what good looks like and when. Gaps show early.', act: 'Define clear milestones for new reps at week 2, week 4 and week 7.' },
-          { t: 'Hire a trainer for one week of classroom.', e: { ramp: -0.1 },
+          { t: 'Hire an outside trainer for one intensive week in the classroom.', e: { ramp: -0.1 },
             n: 'Helpful, but the week ends and the weak spots stay hidden.' },
-          { t: 'Let each manager decide how to train.', e: {},
+          { t: 'Let each manager train their own hires, since they know the team.', e: {},
             n: 'Quality depends on who you get. The slow ramp continues.' }
         ] },
       { h: 'Practice before real calls',
@@ -223,9 +223,9 @@ var SC = {
         o: [
           { t: 'Role plays and call reviews before reps touch live leads.', best: 1, e: { ramp: -0.12, c: 0.05, mor: 2 },
             n: 'Reps arrive on live calls with the basics done, and managers see problems early.', act: 'Run role plays and call reviews before new reps touch live leads.' },
-          { t: 'Give new reps the easiest leads first.', e: { ramp: -0.05 },
+          { t: 'Give new reps only the easiest leads for their first month.', e: { ramp: -0.05 },
             n: 'Safe, but easy leads do not teach the hard parts.' },
-          { t: 'Put them on live calls on day one.', e: { c: -0.04, mor: -5 },
+          { t: 'Put them on live calls from day one, with a script to follow.', e: { c: -0.04, mor: -5 },
             n: 'Fast, but costly. You lose leads and their confidence.' }
         ] },
       { h: 'Train in batches',
@@ -236,9 +236,9 @@ var SC = {
         o: [
           { t: 'Group new hires into batches with one short, repeatable programme and the same checks.', best: 1, e: { ramp: -0.12, c: 0.05 },
             n: 'Quality stays the same for every hire, and you can improve the programme each batch.', act: 'Group new hires into batches and run one repeatable programme with the same checks.' },
-          { t: 'A one to one buddy only.', e: { ramp: -0.05, mor: 2 },
+          { t: 'Pair every new hire with an experienced buddy who trains them one to one.', e: { ramp: -0.05, mor: 2 },
             n: 'Warm, but the training depends on the buddy and their free time.' },
-          { t: 'A library of self serve videos.', e: { ramp: -0.05 },
+          { t: 'Build a library of short videos, so new hires can learn at their own pace.', e: { ramp: -0.05 },
             n: 'Handy as a reference. Few people learn to sell from videos alone.' }
         ] },
       { h: 'Measure the flow',
@@ -249,9 +249,9 @@ var SC = {
         o: [
           { t: 'Track weekly milestones on a simple dashboard and coach the reps who lag.', best: 1, e: { ramp: -0.1, c: 0.06 },
             n: 'Problems surface in week 3, not week 13, and coaching goes where it is needed.', act: 'Track weekly milestones on a simple dashboard and coach the reps who fall behind.' },
-          { t: 'Look at monthly revenue per rep.', e: {},
+          { t: 'Compare monthly revenue per rep and step in when someone falls behind.', e: {},
             n: 'It tells you who is behind, a month late.' },
-          { t: 'Review everyone at six months.', e: { ramp: 0.05, att: 0.05 },
+          { t: 'Give everyone a fair run, then hold a full performance review at six months.', e: { ramp: 0.05, att: 0.05 },
             n: 'Too late. Struggling reps leave before you notice.' }
         ] },
       { h: 'Hire smarter',
@@ -262,9 +262,9 @@ var SC = {
         o: [
           { t: 'Structured interviews: three critical tasks, set questions, a work sample and a scoring rubric.', best: 1, e: { c: 0.08, att: -0.1, ramp: -0.04 },
             n: 'You hire for evidence of the job, not for charm. Early performance and retention improve.', act: 'Hire with structured interviews: three critical tasks, set questions, a work sample and a rubric.' },
-          { t: 'Hire for chemistry and trust your gut.', e: { att: 0.1 },
+          { t: 'Relaxed conversations with several of the team, then hire the people everyone liked.', e: { att: 0.1 },
             n: 'Likeable people, uneven results, and more exits in the first year.' },
-          { t: 'Hire whoever has the most experienced CV.', e: { ramp: -0.1, V: -0.04 },
+          { t: 'Hire the candidates with the most years in similar companies.', e: { ramp: -0.1, V: -0.04 },
             n: 'Experience helps with ramp, but costs more and does not predict fit.' }
         ] }
     ]
@@ -281,8 +281,8 @@ var SC = {
     ],
     cause: [
       { t: 'The forecast is a hope and a target at once, and nobody tests it against history.', ok: 1, n: 'Right. A number that is also a quota gets bent, and a number never measured against actuals never improves.' },
-      { t: 'The reps are not being honest.', n: 'Unlikely. Gut feel plus a quota attached makes any honest person hedge.' },
-      { t: 'The market is too unpredictable.', n: 'Markets are uncertain, but good forecasts report an error range and get tested. This one does neither.' }
+      { t: 'The reps are not being honest about their deals, so the number starts out wrong.', n: 'Unlikely. Gut feel plus a quota attached makes any honest person hedge.' },
+      { t: 'The market is too unpredictable this year for anyone to forecast with confidence.', n: 'Markets are uncertain, but good forecasts report an error range and get tested. This one does neither.' }
     ],
     rounds: [
       { h: 'One number, two jobs',
@@ -293,9 +293,9 @@ var SC = {
         o: [
           { t: 'Separate the forecast, the plan and the quota into three numbers.', best: 1, e: { acc: 12, mor: 2, c: 0.04 },
             n: 'The forecast becomes an honest estimate. Nobody needs to hedge it any more.', act: 'Separate the forecast, the plan and the quota into three numbers.' },
-          { t: 'Ask reps to be more realistic.', e: { acc: 2 },
+          { t: 'Ask every rep to be more realistic, and explain why accuracy matters.', e: { acc: 2 },
             n: 'Everyone agrees, then goes back to protecting themselves.' },
-          { t: 'Add a 20% buffer to every forecast.', e: { acc: 3 },
+          { t: 'Take 20% off every forecast as a buffer, since it runs high.', e: { acc: 3 },
             n: 'Wrong in a new direction, and nobody can say why.' }
         ] },
       { h: 'Test it',
@@ -306,9 +306,9 @@ var SC = {
         o: [
           { t: 'Measure the error every month and report a range, not one number.', best: 1, e: { acc: 14 }, lag: 3,
             n: 'You see which deals, reps and months miss the most, and the model gets better each cycle.', act: 'Measure forecast error every month and report a range, not a single number.' },
-          { t: 'Buy a forecasting tool.', e: { acc: 4 },
+          { t: 'Buy a forecasting tool that scores each deal from the CRM data.', e: { acc: 4 },
             n: 'The tool automates the same weak inputs. A tool does not fix a broken process.' },
-          { t: 'Review the forecast only at quarter end.', e: { acc: 1 },
+          { t: 'Review the forecast in depth at the end of every quarter with the board.', e: { acc: 1 },
             n: 'Three months between feedback loops is too slow to learn anything.' }
         ] },
       { h: 'Clean the pipeline',
@@ -319,9 +319,9 @@ var SC = {
         o: [
           { t: 'Agree stage definitions and exit criteria, and clean stale deals every week.', best: 1, e: { acc: 10, c: 0.1, d: 0.08 },
             n: 'The pipeline now tells the truth, and managers can coach on real deals.', act: 'Agree stage definitions and exit criteria, and clean stale deals every week.' },
-          { t: 'Let each rep define stages their own way.', e: { acc: -2 },
+          { t: 'Let each rep define the stages in the way that suits their own customers best.', e: { acc: -2 },
             n: 'Flexibility feels good, but the data cannot be compared.' },
-          { t: 'Add more stages for more detail.', e: { acc: 1, c: -0.02 },
+          { t: 'Add more stages, so the pipeline shows where every deal stands.', e: { acc: 1, c: -0.02 },
             n: 'More fields, more admin, the same unclear definitions.' }
         ] },
       { h: 'Sales and finance in one room',
@@ -332,9 +332,9 @@ var SC = {
         o: [
           { t: 'Hold one monthly planning meeting with sales, finance and operations in the room.', best: 1, e: { acc: 10, mor: 2, c: 0.07 },
             n: 'Everyone argues about the same numbers, and the plan updates when facts change.', act: 'Hold one monthly planning meeting with sales, finance and operations in the room.' },
-          { t: 'Send finance a weekly email.', e: { acc: 3 },
+          { t: 'Send finance a clear weekly email with the pipeline and the risks.', e: { acc: 3 },
             n: 'Better than nothing, but nobody discusses it.' },
-          { t: 'Keep the separate spreadsheets.', e: {},
+          { t: 'Keep both spreadsheets, and ask each team to explain the gap when they disagree.', e: {},
             n: 'The gap between the two numbers stays, and so does the blame.' }
         ] },
       { h: 'Learn from the misses',
@@ -345,9 +345,9 @@ var SC = {
         o: [
           { t: 'Review each big win and loss and record why.', best: 1, e: { c: 0.1, q: 0.05, acc: 5 },
             n: 'Patterns appear: which deals you win, which you lose, and which signals mattered.', act: 'Review each big win and loss and record why.' },
-          { t: 'Look only at the losses.', e: { c: 0.02 },
+          { t: 'Look closely at the lost deals, where the lessons are.', e: { c: 0.02 },
             n: 'You miss what is working, so you cannot repeat it.' },
-          { t: 'Skip it. Everyone is too busy.', e: {},
+          { t: 'Skip it this quarter, since selling time comes first.', e: {},
             n: 'The same mistakes repeat quarter after quarter.' }
         ] }
     ]
@@ -364,8 +364,8 @@ var SC = {
     ],
     cause: [
       { t: 'Direct reach is capped. Partners who already hold the customer\'s trust can extend it.', ok: 1, n: 'Right. A good partner shares a customer you could not reach alone, and brings trust you would take years to earn.' },
-      { t: 'We should spend more on ads.', n: 'More spend widens the funnel at a higher cost. The clues say trusted introductions are what is working.' },
-      { t: 'We should cut our prices.', n: 'Nothing says price is the issue. Reach and trust are.' }
+      { t: 'We are not spending enough on ads, so too few new customers ever hear about us at all.', n: 'More spend widens the funnel at a higher cost. The clues say trusted introductions are what is working.' },
+      { t: 'Our prices are too high, and customers choose cheaper competitors before they call us.', n: 'Nothing says price is the issue. Reach and trust are.' }
     ],
     rounds: [
       { h: 'Who first?',
@@ -376,9 +376,9 @@ var SC = {
         o: [
           { t: 'Start with a few partners who already serve your customer. Listen to them and their customers first.', best: 1, e: { P: 0.1 }, lag: 4,
             n: 'You shape the offer around real needs, and the first partners are active, not just signed.', act: 'Start with a small set of partners who already serve your customer, and listen to them first.' },
-          { t: 'Sign as many partners as possible.', e: { P: 0.05, q: -0.08, mor: -3 },
+          { t: 'Sign as many partners as you can in the first quarter, then keep the ones that turn out to sell well.', e: { P: 0.05, q: -0.08, mor: -3 },
             n: 'Plenty of signatures, few active partners, and a lot of noise to manage.' },
-          { t: 'Pay a high commission and wait.', e: { P: 0.04, V: -0.05 },
+          { t: 'Offer the highest commission in the market, so the strongest partners come to you.', e: { P: 0.04, V: -0.05 },
             n: 'Partners are attracted by money, not fit. Margin shrinks and few leads arrive.' }
         ] },
       { h: 'Design the deal',
@@ -389,9 +389,9 @@ var SC = {
         o: [
           { t: 'Write down the roles, how leads pass between you, and how each side is paid.', best: 1, e: { P: 0.1 },
             n: 'Both sides know what to expect, and disputes stay small.', act: 'Write down the partner deal: roles, how leads pass, and how each side is paid.' },
-          { t: 'A handshake and a logo swap.', e: { P: 0.03 },
+          { t: 'Shake hands, swap logos and settle the details later.', e: { P: 0.03 },
             n: 'Friendly, but the first lead dispute ends it.' },
-          { t: 'A standard contract, no discussion.', e: { P: 0.04, mor: -2 },
+          { t: 'Send your standard contract, so every partner is on the same terms.', e: { P: 0.04, mor: -2 },
             n: 'Safe for you, unattractive for them. The best partners walk away.' }
         ] },
       { h: 'Help them sell you',
@@ -402,9 +402,9 @@ var SC = {
         o: [
           { t: 'Give each partner a simple kit: a pitch, demo access and one named contact on your team.', best: 1, e: { P: 0.12, q: 0.03 }, lag: 4,
             n: 'Partners can start selling the same week, and quality leads arrive.', act: 'Give each partner a simple kit: a pitch, demo access and one named contact.' },
-          { t: 'Email them a PDF.', e: { P: 0.03 },
+          { t: 'Send every partner a detailed PDF on the product and the pricing.', e: { P: 0.03 },
             n: 'Few read it. Leads come in confused.' },
-          { t: 'Hold a one off launch webinar.', e: { P: 0.05 },
+          { t: 'Hold a launch webinar where your best rep shows partners how to sell it.', e: { P: 0.05 },
             n: 'A nice day, then silence.' }
         ] },
       { h: 'Handle the conflict',
@@ -415,9 +415,9 @@ var SC = {
         o: [
           { t: 'Agree in writing who owns which customer, and credit reps for partner deals.', best: 1, e: { mor: 4, P: 0.06, att: -0.05 },
             n: 'Reps become partner champions, and arguments end before they start.', act: 'Agree in writing who owns each customer, and credit reps for partner deals.' },
-          { t: 'Ignore it and see how it goes.', e: { mor: -6 },
+          { t: 'Give it a few months, since the worry usually fades once partner deals arrive.', e: { mor: -6 },
             n: 'Quiet resistance builds. Partner leads get slow follow up.' },
-          { t: 'Keep partners away from reps\' accounts.', e: { P: -0.04 },
+          { t: 'Keep partners away from any account that one of your own reps already works on.', e: { P: -0.04 },
             n: 'Peace, but you have blocked the best use of partners.' }
         ] },
       { h: 'Measure each partner',
@@ -428,9 +428,9 @@ var SC = {
         o: [
           { t: 'Track each partner\'s leads, conversion and revenue, then put more behind the top three.', best: 1, e: { P: 0.1, c: 0.04 },
             n: 'Effort goes where return is highest, and weaker partners get honest feedback.', act: 'Track each partner\'s leads, conversion and revenue, and put more behind the top three.' },
-          { t: 'Count the number of signed partners.', e: {},
+          { t: 'Report the number of signed partners each month, and set a target to double it this year.', e: {},
             n: 'It looks like progress and tells you nothing about revenue.' },
-          { t: 'Look at total partner revenue only.', e: { P: 0.02 },
+          { t: 'Look at the total revenue from partners, and invest more while it is growing.', e: { P: 0.02 },
             n: 'You cannot tell a star from a drag when all you see is the sum.' }
         ] }
     ]
@@ -598,7 +598,7 @@ function renderNumbers() {
   card.querySelector('#bk').onclick = renderPick;
 }
 function field(n, l, v, mn, mx, st, pre) {
-  return '<label class="sm-f"><span>' + l + '</span><span class="inp">' + (pre ? '<em>' + pre + '</em>' : '') + '<input name="' + n + '" type="number" inputmode="numeric" min="' + mn + '" max="' + mx + '" step="' + st + '" value="' + v + '"></span></label>';
+  return '<label class="sm-f"><span>' + l + ' <small>' + pre + mn.toLocaleString('en-US') + ' to ' + pre + mx.toLocaleString('en-US') + '</small></span><span class="inp">' + (pre ? '<em>' + pre + '</em>' : '') + '<input name="' + n + '" type="number" inputmode="numeric" min="' + mn + '" max="' + mx + '" step="' + st + '" value="' + v + '"></span></label>';
 }
 
 /* ---------- 3. diagnosis ---------- */
@@ -695,10 +695,11 @@ function renderResult() {
   var plan = sc.rounds.map(function (r, i) { var b = r.o.filter(function (x) { return x.best; })[0]; return { act: b.act, chose: G.choices[i] === r.o.indexOf(b) }; });
   var n = sc.rounds.length;
   var sign = delta >= 0.005 ? '+' : '';
+  var size = Math.abs(Math.round(delta * 100));
   var headline = delta >= 0.15 ? 'A strong turnaround.' : delta >= 0.03 ? 'A solid start.' : delta > -0.03 ? 'About where you began.' : 'The fix made it worse.';
-  var line = delta >= 0.03 ? 'In this simulation your decisions earned about ' + sign + Math.round(delta * 100) + '% more revenue over 12 weeks than doing nothing.'
+  var line = delta >= 0.03 ? 'In this simulation your decisions earned about ' + size + '% more revenue over 12 weeks than doing nothing.'
     : delta > -0.03 ? 'Your decisions roughly matched doing nothing. The right fix at the right time matters more than activity.'
-    : 'Your decisions earned about ' + Math.round(delta * 100) + '% less than doing nothing over 12 weeks. That is a lesson worth learning in a game and not with a real team.';
+    : 'Your decisions earned about ' + size + '% less than doing nothing over 12 weeks. That is a lesson worth learning in a game and not with a real team.';
   var who = G.name ? ' for ' + esc(G.name) : '';
   show('<div class="sm-result"><p class="sm-wk">Your 12 week result' + who + '</p><h3 class="sm-h">' + headline + '</h3>' +
     '<p class="sm-big"><b>' + sign + Math.round(delta * 100) + '%</b><span>revenue vs doing nothing (simulated)</span></p>' +
@@ -706,7 +707,8 @@ function renderResult() {
     '<p class="sm-match">You matched my call in <b>' + G.matched + ' of ' + n + '</b> decisions' + (G.clear ? ', and you found the real cause.' : '. The real cause was the hard part.') + '</p>' +
     '<div class="sm-plan"><h4 class="sm-ph">The 90 day plan I would run</h4><div class="sm-pls">' +
     planBlock('Days 1 to 30', plan.slice(0, 2)) + planBlock('Days 31 to 60', plan.slice(2, 4)) + planBlock('Days 61 to 90', plan.slice(4, n)) + '</div></div>' +
-    '<p class="sm-note">A teaching model with sample numbers and estimated effects. It shows how to think about the problem, and it does not predict your revenue. Lessons come from my results at BYJU\'S, upGrad and Boston Institute of Analytics and from <a href="/#book">The Practical MBA Playbook</a>.</p>' +
+    '<p class="sm-note">A teaching model with sample numbers and estimated effects. It shows how to think about the problem, and it does not predict your revenue. Lessons come from my results at BYJU\'S, upGrad and Boston Institute of Analytics and from <a href="/playbook">The Practical MBA Playbook</a>.</p>' +
+    '<p class="sm-sign"><b>Prashant Kumar Jindal</b> prashantkjindal.com, prashant.k.jindal@gmail.com</p>' +
     '<div class="sm-act"><a class="btn" href="' + CAL + '" target="_blank" rel="noopener">Run this on your real numbers</a><button class="btn ghost" id="pdf">Save plan as PDF</button><button class="btn ghost" id="cp">Copy result link</button><button class="btn ghost" id="again">Try another problem</button></div></div>');
   document.getElementById('smDash').classList.add('final');
   card.querySelector('#again').onclick = function () { history.replaceState(null, '', location.pathname + location.search); dash.classList.remove('final'); renderPick(); };

@@ -3,7 +3,7 @@
 .sm-prep[hidden]{display:none}
 .sm-prep{display:inline-block;margin-top:14px;padding:6px 14px;border:1px solid rgba(94,234,212,.4);border-radius:999px;color:var(--cold);font:600 14px var(--f-body)}
 .sm-steps{list-style:none;display:flex;gap:6px;flex-wrap:wrap;margin:0 0 20px;padding:0}
-.sm-steps li{display:flex;align-items:center;gap:8px;font:600 13px var(--f-body);color:var(--ink-2);opacity:.55}
+.sm-steps li{display:flex;align-items:center;gap:8px;font:600 13px var(--f-body);color:var(--ink-2);opacity:.82}
 .sm-steps li+li:before{content:"";width:22px;height:1px;background:var(--line);margin-right:2px}
 .sm-steps li span{padding:5px 12px;border-radius:999px;border:1px solid var(--line)}
 .sm-steps li.done{opacity:.9}.sm-steps li.done span{color:var(--cold);border-color:rgba(94,234,212,.35)}
@@ -81,13 +81,13 @@
 .sm-lg i{width:18px;height:3px;border-radius:2px;background:var(--cold)}.sm-lg i.b{background:none;border-top:2px dashed var(--ink-2);height:0;margin-left:6px}
 .sm-chart{width:100%;height:auto;display:block;overflow:visible}
 .sm-chart .gl{stroke:rgba(255,255,255,.07);stroke-width:1}
-.sm-chart .ax{fill:var(--ink-2);font:600 10px var(--f-body)}
+.sm-chart .ax{fill:var(--ink-2);font:600 12px var(--f-body)}
 .sm-chart .base{fill:none;stroke:var(--ink-2);stroke-width:2;stroke-dasharray:5 5;opacity:.7}
 .sm-chart .you{fill:none;stroke:var(--cold);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .sm-chart .dot{fill:#b9f5ea;stroke:var(--cold);stroke-width:2}
 .sm-kp{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;align-items:center}
 .sm-kp>div{padding:12px;border-radius:14px;background:rgba(255,255,255,.04)}
-.sm-kp small,.sm-tm small{display:block;color:var(--ink-2);font:600 11px var(--f-body)}
+.sm-kp small,.sm-tm small{display:block;color:var(--ink-2);font:600 12px var(--f-body)}
 .sm-kp b{font:800 22px var(--f-head);letter-spacing:-.02em}
 .sm-kp b.up{color:#7FE0B0}.sm-kp b.dn{color:#ff9a9a}
 .sm-kp .mo{display:flex;align-items:center;gap:8px}.sm-kp .mo svg{width:38px;height:38px;flex:none;transform:rotate(-90deg)}
@@ -107,13 +107,20 @@
 @media (max-width:980px){#sim.playing .sm-main{grid-template-columns:minmax(0,1fr)}.sm-dash{position:static}}
 @media (max-width:560px){.sm-kp{grid-template-columns:1fr 1fr}.sm-kp .mo{grid-column:1/-1}.sm-steps li span{padding:4px 9px;font-size:12px}.sm-steps li+li:before{width:10px}.sm-act .btn{width:100%;justify-content:center}}
 @media (prefers-reduced-motion:reduce){.sm-card,.sm-card.in{transition:none;opacity:1;transform:none}.sm-sim i{animation:none;width:100%}.fr .fb i,.sm-kp .mo .v{transition:none}}
+.sm-f small{font-size:12px;font-weight:500;color:var(--ink-2)}
+.sm-sign{display:none}
 @media print{
-  body *{visibility:hidden!important}
-  .sm-result,.sm-result *{visibility:visible!important}
-  .sm-result{position:absolute;left:0;top:0;width:100%;padding:0;color:#111;background:#fff}
-  .sm-result .sm-act,.sm-result .btn{display:none!important}
+  @page{margin:14mm}
+  html,body{background:#fff!important}
+  /* only the result prints: everything else is taken out of the page, so no blank pages follow */
+  body:has(.sm-result)>*:not(main),body:has(.sm-result) main>*:not(#fix-my-sales),body:has(.sm-result) #fix-my-sales .wrap>*:not(#sim),body:has(.sm-result) .sm-steps,body:has(.sm-result) .sm-dash,body:has(.sm-result) .sm-act{display:none!important}
+  body:has(.sm-result) section,body:has(.sm-result) .wrap,body:has(.sm-result) #sim,body:has(.sm-result) .sm-card{padding:0!important;margin:0!important;border:0!important;background:none!important;max-width:none!important;min-height:0!important}
+  #sim.playing .sm-main{display:block}
+  .sm-result,.sm-result *{color:#111!important}
   .sm-result .sm-h,.sm-result .sm-match b,.sm-result .sm-pl h4,.sm-result .sm-wk{color:#0b5a50!important}
-  .sm-result .sm-big b{-webkit-text-fill-color:#0b5a50;background:none;color:#0b5a50}
-  .sm-result .sm-lede,.sm-result .sm-note,.sm-result .sm-big span,.sm-result li em{color:#444!important}
-  .sm-result .sm-pl{border-color:#bbb;background:#fff}
+  .sm-result .sm-big b{-webkit-text-fill-color:#0b5a50;background:none;font-size:52px}
+  .sm-pls{grid-template-columns:repeat(3,1fr)!important;gap:10px}
+  .sm-result .sm-pl{border-color:#bbb;background:#fff;break-inside:avoid;padding:12px}
+  .sm-sign{display:block;margin-top:16px;padding-top:10px;border-top:1px solid #bbb;font-size:14px}
+  .sm-sign b{display:block}
 }
