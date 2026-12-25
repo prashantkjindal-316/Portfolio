@@ -948,14 +948,15 @@ footer{padding:34px 0 40px;font-size:15px}
 .more1{margin-top:26px}
 .more1 a{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:var(--cold);font-weight:600}
 .more1 a:hover{text-decoration:underline;text-underline-offset:4px}
-.hub{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:36px;list-style:none;padding:0}
-.hub a{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:center;height:100%;padding:14px;border:1px solid var(--line);border-radius:20px;background:var(--bg-2);transition:border-color .25s,transform .25s}
+.hub{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:36px;list-style:none;padding:0}
+.hub a{display:flex;flex-direction:column;height:100%;overflow:hidden;border:1px solid var(--line);border-radius:24px;background:var(--bg-2);transition:border-color .25s,transform .25s}
 .hub a:hover{border-color:rgba(94,234,212,.55);transform:translateY(-3px)}
-.hub img{display:block;width:150px;height:96px;object-fit:cover;object-position:50% 0;border-radius:12px}
-.hub b{display:block;font:600 19px/1.25 var(--f-body)}
-.hub span{display:block;margin-top:5px;font-size:15px;line-height:1.45;color:var(--ink-2)}
+.hub img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;object-position:50% 0;border-bottom:1px solid var(--line)}
+.hub a>div{padding:22px 26px 26px}
+.hub b{display:block;font:600 clamp(23px,2vw,28px)/1.2 var(--f-body)}
+.hub span{display:block;margin-top:8px;font-size:18px;line-height:1.5;color:var(--ink-2)}
 @media (max-width:900px){.hroles,.hub{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:560px){.hub a{grid-template-columns:92px minmax(0,1fr);gap:14px}.hub img{width:92px;height:74px}.hroles li{padding:20px}}
+@media (max-width:560px){.hub{gap:18px}.hub a>div{padding:18px 20px 20px}.hub span{font-size:17px}.hroles li{padding:20px}}
 main>section{padding:clamp(56px,7vw,96px) 0}
 /* plain pages: the case, each project, privacy, not found */
 .pg .wrap{max-width:900px}
@@ -977,6 +978,22 @@ main>section{padding:clamp(56px,7vw,96px) 0}
 #casestudy .cs-flow{margin-top:26px}
 /* certificate view on a phone: arrows sit below the picture */
 @media (max-width:620px){#lb.on{align-content:center}#lb img{max-height:58vh}#lbp,#lbn{top:auto!important;bottom:calc(112px + env(safe-area-inset-bottom,0px));transform:none}#lbp{left:calc(50% - 62px)!important}#lbn{right:calc(50% - 62px)!important}}
+nav .short{display:none}
+@media (max-width:560px){nav .short{display:inline}}
+/* small tablets: the page links are in the menu, so the full button label fits again */
+@media (max-width:1000px) and (min-width:821px){nav .long{display:inline}}
+/* the first text is readable at once, even while the globe is still loading */
+.hero .intro{opacity:1}
+/* thumbs: full size targets on phones and tablets */
+@media (max-width:820px){.crumb .back,.links a,.mail{min-height:44px;display:inline-flex;align-items:center}}
+@media (max-width:560px){.links{gap:0 28px;margin-top:18px}}
+@media (max-width:560px){.copy{display:flex;align-items:center;min-height:44px;margin:14px 0 6px}}
+.btn:has(> svg)::after{display:none!important}
+.btn>svg{width:18px;height:18px}
+.reach button:focus-visible{outline:2px solid var(--cold)!important;outline-offset:3px}
+h1.h1v em{font-style:normal;font-weight:600;background:linear-gradient(100deg,#b9f5ea,#5eead4);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1.h1v{font-family:var(--f-fv);max-width:26ch;color:#eef3ff;font-weight:500;font-size:clamp(28px,3.5vw,48px);line-height:1.14;letter-spacing:-.015em;text-transform:none}
+.edu h3.eh{font:600 15px/1.4 var(--f-body);color:var(--ink);letter-spacing:0;background:none;-webkit-text-fill-color:currentColor}
 /* the book page ends like every other page */
 .pb-buy .btn{font-size:13px}
 /* paper: no menu, black text, no moving background */

@@ -696,7 +696,8 @@ function renderResult() {
   var n = sc.rounds.length;
   var sign = delta >= 0.005 ? '+' : '';
   var size = Math.abs(Math.round(delta * 100));
-  var headline = delta >= 0.15 ? 'A strong turnaround.' : delta >= 0.03 ? 'A solid start.' : delta > -0.03 ? 'About where you began.' : 'The fix made it worse.';
+  var miss = plan.filter(function (x) { return !x.chose; }).length;
+  var headline = delta >= 0.15 ? (miss > 2 ? 'A good result, with ' + ['no', 'one', 'two', 'three', 'four', 'five', 'six'][miss] + ' calls I would make differently.' : 'A strong turnaround.') : delta >= 0.03 ? 'A solid start.' : delta > -0.03 ? 'About where you began.' : 'The fix made it worse.';
   var line = delta >= 0.03 ? 'In this simulation your decisions earned about ' + size + '% more revenue over 12 weeks than doing nothing.'
     : delta > -0.03 ? 'Your decisions roughly matched doing nothing. The right fix at the right time matters more than activity.'
     : 'Your decisions earned about ' + size + '% less than doing nothing over 12 weeks. That is a lesson worth learning in a game and not with a real team.';
