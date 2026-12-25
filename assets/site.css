@@ -1009,3 +1009,4 @@ h1.h1v{font-family:var(--f-fv);max-width:26ch;color:#eef3ff;font-weight:500;font
   .hero .cta,#contact .cta,#book .cta{grid-template-columns:max-content}
   .hero .cta>*,#contact .cta>*,#book .cta>*{grid-column:1!important}
 }
+@media (max-width:375px){nav{padding:6px}nav .logo{letter-spacing:.04em;margin-left:6px}nav .btn.sm,nav .mbtn{padding-left:10px;padding-right:10px}}
