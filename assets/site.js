@@ -428,6 +428,17 @@ if(Element.prototype.animate){var _an=Element.prototype.animate;Element.prototyp
   },{threshold:0,rootMargin:'0px 0px -20% 0px'}).observe(st);
 
   /* work rows */
+  /* phones only: later roles start closed, and extra detail sits behind a button. Desktop, print and no script show it all */
+  if(matchMedia('(max-width:700px)').matches)document.querySelectorAll('.rows .row.open').forEach(function(r,i){
+    if(i){r.parentElement.classList.add('set');r.classList.remove('open');r.querySelector('button').setAttribute('aria-expanded',false)}});
+  setTimeout(function(){document.querySelectorAll('.rows.set').forEach(function(r){r.classList.remove('set')})},100);
+  document.querySelectorAll('[data-fold]').forEach(function(f){
+    var kids=[].slice.call(f.children,+f.dataset.keep||0),b=document.createElement('button');if(!kids.length)return;
+    b.type='button';b.className='foldb';b.textContent=f.dataset.fold;
+    var set=function(o){b.setAttribute('aria-expanded',o);kids.forEach(function(k){k.classList.toggle('fold-off',!o)})};
+    f.insertBefore(b,kids[0]);set(false);
+    b.addEventListener('click',function(){set(b.getAttribute('aria-expanded')!=='true')});
+  });
   document.querySelectorAll('.row button').forEach(function(b){b.addEventListener('click',function(){
     var r=b.parentElement,open=!r.classList.contains('open');
     r.classList.toggle('open',open);b.setAttribute('aria-expanded',open);
@@ -660,7 +671,7 @@ if(Element.prototype.animate){var _an=Element.prototype.animate;Element.prototyp
       var b=document.createElement('span');b.className='hmm-b'+(d[2]?' gen':'');
       if(d[2]){b.innerHTML='HARVARD<br>Manage<br>Mentor'}else{var im=new Image();im.alt=d[1]+' badge';im.width=156;im.height=200;im.decoding='async';im.loading='lazy';im.src='img/hmm/'+d[0]+'.jpg';b.appendChild(im)}
       var t=document.createElement('strong');t.textContent=d[1];
-      var a=document.createElement('a');a.href='pdf-hmm/'+d[0]+'.pdf';a.target='_blank';a.rel='noopener';a.textContent='Open certificate';a.setAttribute('aria-label','Open the '+d[1]+' certificate as a PDF');
+      var a=document.createElement('a');a.href='pdf-hmm/'+d[0]+'.pdf';a.target='_blank';a.rel='noopener';a.textContent='Open certificate';a.setAttribute('aria-label','Open certificate: '+d[1]+', PDF');
       c.appendChild(b);c.appendChild(t);c.appendChild(a);rail.appendChild(c);if(fine)tilt(c);return c});
     front=-1;
   }
